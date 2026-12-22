@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeLab: practice JavaScript and React by editing code</title>
+  <meta name="description" content="Change real code, see the result instantly, and check your answer. 24 hands-on lessons for JavaScript and React.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151a2b'/%3E%3Cpath d='M11 10l-6 6 6 6M21 10l6 6-6 6' fill='none' stroke='%23ffd84d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/codemirror.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#" aria-label="CodeLab home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M11 10l-6 6 6 6M21 10l6 6-6 6" fill="none" stroke="#ffd84d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>CodeLab</span>
+    </a>
+    <div class="tracks" id="tracks" role="tablist" aria-label="Course"></div>
+    <div class="progress" aria-live="polite">
+      <div class="bar"><i id="barFill"></i></div>
+      <span id="progressText">0 of 24 done</span>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" id="mobileTabs" aria-label="Panels">
+    <button data-pane="learn" class="on">Lesson</button>
+    <button data-pane="code">Code</button>
+    <button data-pane="result">Result</button>
+  </nav>
+
+  <main class="lab" id="lab" data-pane="learn">
+    <aside class="pane learn" id="paneLearn" aria-label="Lesson">
+      <div class="lesson-picker">
+        <label for="lessonSelect" class="sr">Choose a lesson</label>
+        <select id="lessonSelect"></select>
+      </div>
+      <div class="lesson-scroll" id="lessonBody"></div>
+    </aside>
+
+    <section class="pane code" id="paneCode" aria-label="Code editor">
+      <div class="file-tabs" id="fileTabs" role="tablist"></div>
+      <div class="editor" id="editor"></div>
+      <div class="actions">
+        <button class="btn primary" id="btnCheck" title="Ctrl/Cmd + Enter">Check my answer</button>
+        <button class="btn" id="btnHint">Hint</button>
+        <button class="btn" id="btnSolution">Show solution</button>
+        <button class="btn ghost" id="btnReset">Reset</button>
+      </div>
+    </section>
+
+    <section class="pane result" id="paneResult" aria-label="Result">
+      <div class="preview-head">
+        <span class="live"><i></i> Live preview</span>
+        <button class="btn tiny ghost" id="btnRerun">Run again</button>
+      </div>
+      <div class="preview-wrap"><iframe id="preview" title="Preview" sandbox="allow-scripts allow-modals allow-forms"></iframe></div>
+      <div class="out-tabs" role="tablist">
+        <button role="tab" data-out="console" class="on" id="tabConsole">Console <b id="consoleCount" hidden>0</b></button>
+        <button role="tab" data-out="checks" id="tabChecks">Checks <b id="checksCount" hidden></b></button>
+        <button class="btn tiny ghost clear" id="btnClear" title="Clear console">Clear</button>
+      </div>
+      <div class="out-body">
+        <div class="console" id="console" role="log" aria-live="polite"></div>
+        <div class="checks" id="checks" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/codemirror.bundle.js"></script>
+  <script src="vendor/babel.min.js" defer></script>
+  <script src="runner.js"></script>
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
